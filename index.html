@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Haven - Online Candy Store</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">🍬 Sweet Haven</a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="cart.html">Cart <span class="cart-count" id="cartCount">0</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Welcome to Sweet Haven</h1>
+            <p>Your ultimate destination for delicious candies and sweet treats!</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Search and Filter Section -->
+        <div class="search-filter-section">
+            <input type="text" id="searchBox" class="search-box" placeholder="Search candies...">
+            
+            <select id="categoryFilter" class="category-filter">
+                <option value="">All Categories</option>
+                <option value="Chocolate">Chocolate</option>
+                <option value="Gummy">Gummy</option>
+                <option value="Hard Candy">Hard Candy</option>
+                <option value="Licorice">Licorice</option>
+                <option value="Spun">Spun</option>
+                <option value="Taffy">Taffy</option>
+                <option value="Caramel">Caramel</option>
+                <option value="Jelly">Jelly</option>
+                <option value="Chewy">Chewy</option>
+                <option value="Crystal Candy">Crystal Candy</option>
+                <option value="Toffee">Toffee</option>
+            </select>
+
+            <select id="sortDropdown" class="sort-dropdown">
+                <option value="default">Sort By</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+                <option value="name-desc">Name: Z to A</option>
+            </select>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be inserted here by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Sweet Haven - Online Candy Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="products-data.js"></script>
+    <script src="cart-utils.js"></script>
+    <script>
+        // Display products
+        function displayProducts(productsToDisplay = products) {
+            const productsGrid = document.getElementById('productsGrid');
+            productsGrid.innerHTML = '';
+
+            if (productsToDisplay.length === 0) {
+                productsGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #999; padding: 2rem;">No candies found. Try a different search!</p>';
+                return;
+            }
+
+            productsToDisplay.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image">${product.image}</div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-category">${product.category}</p>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                        <button class="btn btn-primary" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Search products
+        function filterProducts() {
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+            const selectedCategory = document.getElementById('categoryFilter').value;
+            const sortBy = document.getElementById('sortDropdown').value;
+
+            let filtered = products.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm) || 
+                                    product.description.toLowerCase().includes(searchTerm);
+                const matchesCategory = !selectedCategory || product.category === selectedCategory;
+                return matchesSearch && matchesCategory;
+            });
+
+            // Sort products
+            if (sortBy !== 'default') {
+                filtered.sort((a, b) => {
+                    switch(sortBy) {
+                        case 'price-low':
+                            return a.price - b.price;
+                        case 'price-high':
+                            return b.price - a.price;
+                        case 'name-asc':
+                            return a.name.localeCompare(b.name);
+                        case 'name-desc':
+                            return b.name.localeCompare(a.name);
+                        default:
+                            return 0;
+                    }
+                });
+            }
+
+            displayProducts(filtered);
+        }
+
+        // Event listeners for search and filter
+        document.getElementById('searchBox').addEventListener('input', filterProducts);
+        document.getElementById('categoryFilter').addEventListener('change', filterProducts);
+        document.getElementById('sortDropdown').addEventListener('change', filterProducts);
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            displayProducts();
+        });
+    </script>
+</body>
+</html>

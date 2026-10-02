@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Sweet Haven</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">🍬 Sweet Haven</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Products</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="cart.html">Cart <span class="cart-count" id="cartCount">0</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>About Sweet Haven</h1>
+            <p>Discover our story and passion for quality candies</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="about-content">
+            <section class="about-section">
+                <h2>Welcome to Sweet Haven</h2>
+                <p>
+                    Sweet Haven is your ultimate online destination for delicious candies and sweet treats from around the world. 
+                    Founded in 2020, we've been dedicated to bringing joy and sweetness to our customers one candy at a time.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>Our Mission</h2>
+                <p>
+                    Our mission is to provide high-quality, authentic candies and treats to candy enthusiasts everywhere. 
+                    We believe that everyone deserves to enjoy their favorite sweets, whether it's classic hard candies, 
+                    modern gummies, or luxurious chocolate truffles.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>Why Choose Us?</h2>
+                <ul class="features-list">
+                    <li>🌟 <strong>Quality Assurance:</strong> All our candies are carefully selected and regularly inspected for quality</li>
+                    <li>🚚 <strong>Fast Shipping:</strong> We ship orders quickly to ensure your treats arrive fresh</li>
+                    <li>💰 <strong>Competitive Prices:</strong> Get premium candies at affordable prices</li>
+                    <li>🎯 <strong>Wide Selection:</strong> Over 15 varieties of candies to choose from</li>
+                    <li>💳 <strong>Secure Payment:</strong> Your payment information is completely safe with us</li>
+                    <li>📦 <strong>Easy Returns:</strong> Not satisfied? We offer hassle-free returns</li>
+                </ul>
+            </section>
+
+            <section class="about-section">
+                <h2>Our Products</h2>
+                <p>
+                    We offer a carefully curated selection of candies including:
+                </p>
+                <ul class="products-list">
+                    <li>🍫 Chocolate Truffles and Covered Nuts</li>
+                    <li>🐻 Gummy Bears and Sour Gummies</li>
+                    <li>🍭 Lollipops and Hard Candies</li>
+                    <li>🎨 Taffy and Chewy Candies</li>
+                    <li>☁️ Cotton Candy and Spun Sweets</li>
+                    <li>🫙 Jellybeans and Jelly Candies</li>
+                    <li>💎 Rock Candy and Crystal Sweets</li>
+                    <li>And much more!</li>
+                </ul>
+            </section>
+
+            <section class="about-section">
+                <h2>Sustainability & Ethics</h2>
+                <p>
+                    At Sweet Haven, we're committed to sustainable and ethical practices. We source our candies from 
+                    responsible suppliers who share our values. We strive to minimize our environmental impact through 
+                    eco-friendly packaging and efficient shipping methods.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>Customer Testimonials</h2>
+                <div class="testimonials">
+                    <div class="testimonial">
+                        <p>"Sweet Haven has the best selection of candies I've found online. Fast shipping and great quality!" - Sarah M.</p>
+                    </div>
+                    <div class="testimonial">
+                        <p>"My kids love ordering from Sweet Haven. The variety is amazing and prices are very reasonable." - John D.</p>
+                    </div>
+                    <div class="testimonial">
+                        <p>"Excellent customer service and fresh candies every time. Highly recommended!" - Emma L.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="about-section contact-section">
+                <h2>Contact Us</h2>
+                <p>Have questions? We'd love to hear from you!</p>
+                <div class="contact-info">
+                    <p><strong>Email:</strong> support@sweethaven.com</p>
+                    <p><strong>Phone:</strong> 1-800-SWEETS-1</p>
+                    <p><strong>Address:</strong> 123 Candy Lane, Sweet City, SC 12345</p>
+                    <p><strong>Hours:</strong> Monday - Friday, 9am - 6pm EST</p>
+                </div>
+            </section>
+
+            <section class="about-section">
+                <h2>Join Our Newsletter</h2>
+                <p>Subscribe to get exclusive deals and new candy arrivals!</p>
+                <form class="newsletter-form" onsubmit="handleNewsletterSignup(event)">
+                    <input type="email" id="newsletterEmail" placeholder="Enter your email" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Sweet Haven - Online Candy Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="cart-utils.js"></script>
+    <script>
+        function handleNewsletterSignup(event) {
+            event.preventDefault();
+            const email = document.getElementById('newsletterEmail').value;
+            localStorage.setItem('newsletterEmail', email);
+            showNotification('Thank you for subscribing! Check your email for confirmation.');
+            document.getElementById('newsletterEmail').value = '';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - Sweet Haven</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">🍬 Sweet Haven</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="cart.html">Cart <span class="cart-count" id="cartCount">0</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="success-container">
+            <div class="success-content">
+                <div class="success-icon">✓</div>
+                <h1>Order Confirmed!</h1>
+                <p class="success-message">Thank you for your purchase! Your sweet treats are on the way.</p>
+                
+                <div class="order-details">
+                    <h2>Order Details</h2>
+                    
+                    <div class="detail-section">
+                        <h3>Order Number</h3>
+                        <p id="orderNumber">-</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Customer Information</h3>
+                        <p id="customerInfo">-</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Shipping Address</h3>
+                        <p id="shippingAddress">-</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Order Items</h3>
+                        <div id="orderItems">-</div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Order Total</h3>
+                        <div class="total-breakdown">
+                            <div class="total-line">
+                                <span>Subtotal:</span>
+                                <span id="subtotalAmount">$0.00</span>
+                            </div>
+                            <div class="total-line">
+                                <span>Tax (10%):</span>
+                                <span id="taxAmount">$0.00</span>
+                            </div>
+                            <div class="total-line final">
+                                <span>Total:</span>
+                                <span id="totalAmount">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Order Date</h3>
+                        <p id="orderDate">-</p>
+                    </div>
+                </div>
+
+                <div class="success-actions">
+                    <button class="btn btn-primary" onclick="window.location.href='index.html'">Continue Shopping</button>
+                    <button class="btn btn-secondary" onclick="printOrder()">Print Order</button>
+                </div>
+
+                <div class="info-box">
+                    <h4>What's Next?</h4>
+                    <p>A confirmation email has been sent to your email address. You can track your order status through our website.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Sweet Haven - Online Candy Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="products-data.js"></script>
+    <script src="cart-utils.js"></script>
+    <script>
+        // Display order information
+        function displayOrderInfo() {
+            const orderInfo = JSON.parse(localStorage.getItem('lastOrder'));
+            
+            if (!orderInfo) {
+                document.querySelector('.success-content').innerHTML = '<p>No order information found. <a href="index.html">Return to shop</a></p>';
+                return;
+            }
+
+            // Order number
+            document.getElementById('orderNumber').textContent = orderInfo.orderNumber;
+
+            // Customer info
+            document.getElementById('customerInfo').innerHTML = `
+                <strong>${orderInfo.customer.firstName} ${orderInfo.customer.lastName}</strong><br>
+                Email: ${orderInfo.customer.email}<br>
+                Phone: ${orderInfo.customer.phone}
+            `;
+
+            // Shipping address
+            document.getElementById('shippingAddress').innerHTML = `
+                ${orderInfo.shipping.address}<br>
+                ${orderInfo.shipping.city}, ${orderInfo.shipping.state} ${orderInfo.shipping.zipCode}<br>
+                ${orderInfo.shipping.country}
+            `;
+
+            // Order items
+            let itemsHTML = '<ul style="text-align: left;">';
+            orderInfo.items.forEach(item => {
+                itemsHTML += `<li>${item.quantity}x ${item.name} @ $${item.price.toFixed(2)} each = $${(item.quantity * item.price).toFixed(2)}</li>`;
+            });
+            itemsHTML += '</ul>';
+            document.getElementById('orderItems').innerHTML = itemsHTML;
+
+            // Totals
+            document.getElementById('subtotalAmount').textContent = '$' + orderInfo.subtotal.toFixed(2);
+            document.getElementById('taxAmount').textContent = '$' + orderInfo.tax.toFixed(2);
+            document.getElementById('totalAmount').textContent = '$' + orderInfo.total.toFixed(2);
+
+            // Order date
+            document.getElementById('orderDate').textContent = orderInfo.timestamp;
+        }
+
+        // Print order
+        function printOrder() {
+            window.print();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            displayOrderInfo();
+        });
+    </script>
+</body>
+</html>
