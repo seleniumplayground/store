@@ -8,12 +8,25 @@ function updateCartCount() {
     cartCountElements.forEach(el => {
         el.textContent = cartCount;
     });
+    // Notify listeners (e.g. the cart page) that the cart changed
+    document.dispatchEvent(new CustomEvent('cartUpdated'));
 }
 
-// Add item to cart
-function addToCart(product) {
+// Get current cart items
+function getCart() {
+    return cart;
+}
+
+// Add item to cart by product id
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) {
+        showNotification('Product not found', true);
+        return;
+    }
+
     const existingItem = cart.find(item => item.id === product.id);
-    
+
     if (existingItem) {
         existingItem.quantity++;
     } else {
@@ -22,7 +35,7 @@ function addToCart(product) {
             quantity: 1
         });
     }
-    
+
     localStorage.setItem('cart', JSON.stringify(cart));
     updateCartCount();
     showNotification(`${product.name} added to cart!`);
@@ -49,15 +62,31 @@ function updateQuantity(productId, quantity) {
     }
 }
 
+// Alias used by cart.html
+function updateCartItemQuantity(productId, quantity) {
+    updateQuantity(productId, quantity);
+}
+
+// Subtotal before tax
+function calculateTotal() {
+    const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+    return parseFloat(subtotal.toFixed(2));
+}
+
+// Tax on a given subtotal (10%)
+function calculateTax(subtotal) {
+    return parseFloat((subtotal * 0.1).toFixed(2));
+}
+
 // Calculate totals
 function calculateTotals() {
-    const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
-    const tax = subtotal * 0.1; // 10% tax
+    const subtotal = calculateTotal();
+    const tax = calculateTax(subtotal);
     const total = subtotal + tax;
-    
+
     return {
-        subtotal: parseFloat(subtotal.toFixed(2)),
-        tax: parseFloat(tax.toFixed(2)),
+        subtotal: subtotal,
+        tax: tax,
         total: parseFloat(total.toFixed(2))
     };
 }
@@ -73,7 +102,7 @@ function showNotification(message, isError = false) {
     notification.className = 'notification' + (isError ? ' error' : '');
     notification.textContent = message;
     document.body.appendChild(notification);
-    
+
     setTimeout(() => {
         notification.remove();
     }, 3000);

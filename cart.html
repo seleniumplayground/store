@@ -10,7 +10,7 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
-            <a href="index.html" class="logo">🍬 Sweet Haven</a>
+            <a href="index.html" class="logo">🍬 SVV Playground</a>
             <ul class="nav-links">
                 <li><a href="index.html">Products</a></li>
                 <li><a href="about.html">About</a></li>
@@ -117,29 +117,6 @@
                 </div>
             </div>
 
-            <!-- Payment Information -->
-            <div class="form-section">
-                <h3>Payment Information</h3>
-                <div class="form-group">
-                    <label for="cardName">Name on Card</label>
-                    <input type="text" id="cardName" required>
-                </div>
-                <div class="form-group">
-                    <label for="cardNumber">Card Number</label>
-                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="expiryDate">Expiry Date</label>
-                        <input type="text" id="expiryDate" placeholder="MM/YY" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="cvv">CVV</label>
-                        <input type="text" id="cvv" placeholder="123" required>
-                    </div>
-                </div>
-            </div>
-
             <!-- Form Actions -->
             <div class="form-actions">
                 <button class="btn btn-secondary" onclick="closeCheckoutModal()">Cancel</button>
@@ -151,7 +128,7 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2024 Sweet Haven - Online Candy Store. All rights reserved.</p>
+            <p>&copy; 2026 SVV Team</p>
         </div>
     </footer>
 
@@ -240,13 +217,9 @@
             const state = document.getElementById('state').value.trim();
             const zipCode = document.getElementById('zipCode').value.trim();
             const country = document.getElementById('country').value.trim();
-            const cardName = document.getElementById('cardName').value.trim();
-            const cardNumber = document.getElementById('cardNumber').value.trim();
-            const expiryDate = document.getElementById('expiryDate').value.trim();
-            const cvv = document.getElementById('cvv').value.trim();
 
             if (!firstName || !lastName || !email || !phone || !address || !city || !state || !zipCode || 
-                !country || !cardName || !cardNumber || !expiryDate || !cvv) {
+                !country) {
                 showNotification('Please fill in all required fields');
                 return;
             }
@@ -255,19 +228,6 @@
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(email)) {
                 showNotification('Please enter a valid email address');
-                return;
-            }
-
-            // Validate card number
-            const cardNumberClean = cardNumber.replace(/\s/g, '');
-            if (cardNumberClean.length !== 16 || isNaN(cardNumberClean)) {
-                showNotification('Please enter a valid 16-digit card number');
-                return;
-            }
-
-            // Validate CVV
-            if (cvv.length !== 3 || isNaN(cvv)) {
-                showNotification('Please enter a valid 3-digit CVV');
                 return;
             }
 
@@ -321,6 +281,10 @@
 
         // Initialize cart display
         document.addEventListener('DOMContentLoaded', function() {
+            displayCartItems();
+        });
+        // Re-render whenever the cart changes (quantity, remove, etc.)
+        document.addEventListener('cartUpdated', function() {
             displayCartItems();
         });
     </script>
