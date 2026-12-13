@@ -79,7 +79,7 @@
             productsGrid.innerHTML = '';
 
             if (productsToDisplay.length === 0) {
-                productsGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #999; padding: 2rem;">No candies found. Try a different search!</p>';
+                productsGrid.innerHTML = '<p id="placeholder-not-found-text" style="grid-column: 1/-1; text-align: center; color: #999; padding: 2rem;">No candies found. Try a different search!</p>';
                 return;
             }
 
